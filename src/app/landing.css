@@ -269,8 +269,8 @@
   }
 }
 
-/* Fade only inside the swipe row: a vertical offset would overflow it and add a vertical scrollbar. */
-@media (max-width: 767px) {
+/* Fade only inside the swipe row (below lg): a vertical offset would overflow it and add a vertical scrollbar. */
+@media (max-width: 1023px) {
   .landing-work-scroller .landing-reveal {
     transform: none;
   }
@@ -283,7 +283,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .landing-works {
     margin-inline: -0.6rem;
   }

@@ -123,6 +123,19 @@ const works = [
     logoScale: 0.6,
     glow: "99, 146, 255",
   },
+  {
+    number: "04",
+    name: "티키",
+    nameEn: "ticky",
+    category: "주식 시세 데스크톱 펫",
+    description: "관심 종목을 캔들 모양 캐릭터 티키로 바꿔 화면 아래에 띄워요. 등락률에 따라 표정과 걸음이 바뀌어, 차트를 열지 않고도 오늘 시세를 확인할 수 있어요.",
+    features: ["등락률에 따라 바뀌는 9단계 표정", "5분 내 ±3% 급등락 알림", "미국 주식 하루 23시간 시세", "코스튬 · 인형뽑기 · 티키 달리기"],
+    tags: ["Windows", "데스크톱", "주식"],
+    href: "https://ticky.coreluma.kr/",
+    logo: "/images/logo/ticky-logo.svg",
+    logoScale: 1,
+    glow: "240, 68, 82",
+  },
 ];
 
 const keywords = [
@@ -367,16 +380,16 @@ function WorkSection() {
           <p className="max-w-sm text-lg leading-relaxed text-white/55">우리가 직접 기획하고, 만들고, 운영하는 서비스입니다.</p>
         </Reveal>
 
-        {/* md+: hovering a panel collapses the others and opens its details. Phones: a swipe row. */}
+        {/* lg+: hovering a panel collapses the others and opens its details. Phones: a swipe row. */}
         <Reveal delay={120}>
-          <div className="landing-works landing-work-scroller -mx-7 mt-14 flex snap-x snap-mandatory scroll-px-7 gap-5 overflow-x-auto overflow-y-hidden px-7 pb-2 sm:-mx-10 sm:scroll-px-10 sm:px-10 md:mx-0 md:mt-20 md:h-[32rem] md:snap-none md:gap-0 md:overflow-hidden md:px-0 md:pb-0">
+          <div className="landing-works landing-work-scroller -mx-7 mt-14 flex snap-x snap-mandatory scroll-px-7 gap-5 overflow-x-auto overflow-y-hidden px-7 pb-2 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:mt-20 lg:h-[32rem] lg:snap-none lg:gap-0 lg:overflow-hidden lg:px-0 lg:pb-0">
             {works.map((work) => (
-              <div key={work.number} className="landing-work-panel w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto md:shrink">
+              <div key={work.number} className="landing-work-panel w-[82%] shrink-0 snap-start sm:w-[60%] lg:w-auto lg:shrink">
                 <a
                   href={work.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block h-[30rem] overflow-hidden rounded-3xl md:h-full"
+                  className="group relative block h-[30rem] overflow-hidden rounded-3xl lg:h-full"
                 >
                   <div
                     className="landing-work-surface absolute inset-0 rounded-3xl"
@@ -384,7 +397,7 @@ function WorkSection() {
                     aria-hidden="true"
                   />
                   <div
-                    className="landing-work-logo absolute top-14 left-4 size-36 md:top-[4.5rem] md:left-6 md:size-52"
+                    className="landing-work-logo absolute top-14 left-4 size-36 lg:top-[4.5rem] lg:left-6 lg:size-52"
                     style={{ "--work-glow": work.glow } as CSSProperties}
                   >
                     <Image src={work.logo} alt={`${work.name} 로고`} width={240} height={240} className="size-full object-contain"
@@ -392,18 +405,18 @@ function WorkSection() {
                     />
                   </div>
 
-                  <span className="absolute top-7 left-6 font-mono text-sm text-white/50 md:left-8">{work.number}</span>
+                  <span className="absolute top-7 left-6 font-mono text-sm text-white/50 lg:left-8">{work.number}</span>
                   <span className="landing-work-arrow absolute top-5 right-5 flex size-11 items-center justify-center rounded-full bg-white/90 text-[#05070d] transition group-hover:-rotate-45">
                     <ArrowIcon className="size-5" />
                   </span>
 
-                  <div className="absolute inset-x-6 bottom-6 md:inset-x-8 md:bottom-8">
+                  <div className="absolute inset-x-6 bottom-6 lg:inset-x-8 lg:bottom-8">
                     <p className="font-mono text-xs tracking-[0.25em] text-white/45 uppercase">{work.nameEn}</p>
-                    <h3 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.04em] whitespace-nowrap text-white md:text-[2.4rem]">
+                    <h3 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.04em] whitespace-nowrap text-white lg:text-[2.4rem]">
                       {work.name}
                     </h3>
                     <p className="mt-2 text-base text-white/65">{work.category}</p>
-                    <p className="mt-4 text-sm leading-relaxed text-white/55 md:hidden">{work.description}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-white/55 lg:hidden">{work.description}</p>
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {work.tags.map((tag) => (
                         <span key={tag} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/65">
@@ -413,7 +426,7 @@ function WorkSection() {
                     </div>
                   </div>
 
-                  <div className="landing-work-detail absolute top-8 right-8 bottom-8 hidden w-[44%] flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl md:flex">
+                  <div className="landing-work-detail absolute top-8 right-8 bottom-8 hidden w-[44%] flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl lg:flex">
                     <p className="font-mono text-xs tracking-[0.25em] text-[#8fd3ff] uppercase">About</p>
                     <p className="mt-4 text-base leading-relaxed text-white/85">{work.description}</p>
                     <ul className="mt-6 space-y-3">
