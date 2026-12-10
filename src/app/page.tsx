@@ -132,8 +132,10 @@ const works = [
     features: ["등락률에 따라 바뀌는 9단계 표정", "5분 내 ±3% 급등락 알림", "미국 주식 하루 23시간 시세", "코스튬 · 인형뽑기 · 티키 달리기"],
     tags: ["Windows", "데스크톱", "주식"],
     href: "https://ticky.coreluma.kr/",
+    // The mark is a character peeking up from below, so it sits on the tile's bottom edge.
     logo: "/images/logo/ticky-logo.svg",
     logoScale: 1,
+    logoAnchor: "bottom",
     glow: "240, 68, 82",
   },
 ];
@@ -380,73 +382,71 @@ function WorkSection() {
           <p className="max-w-sm text-lg leading-relaxed text-white/55">우리가 직접 기획하고, 만들고, 운영하는 서비스입니다.</p>
         </Reveal>
 
-        {/* lg+: hovering a panel collapses the others and opens its details. Phones: a swipe row. */}
-        <Reveal delay={120}>
-          <div className="landing-works landing-work-scroller -mx-7 mt-14 flex snap-x snap-mandatory scroll-px-7 gap-5 overflow-x-auto overflow-y-hidden px-7 pb-2 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:mt-20 lg:h-[32rem] lg:snap-none lg:gap-0 lg:overflow-hidden lg:px-0 lg:pb-0">
-            {works.map((work) => (
-              <div key={work.number} className="landing-work-panel w-[82%] shrink-0 snap-start sm:w-[60%] lg:w-auto lg:shrink">
-                <a
-                  href={work.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative block h-[30rem] overflow-hidden rounded-3xl lg:h-full"
-                >
+        {/* Wide cards, two per row on lg: logo tile on the left, everything else readable without hovering. */}
+        <div className="mt-14 grid gap-5 md:mt-20 lg:grid-cols-2">
+          {works.map((work, index) => (
+            <Reveal key={work.number} delay={(index % 2) * 120} className="h-full">
+              <a
+                href={work.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="landing-work-card group relative grid h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-3 sm:grid-cols-[13rem_1fr]"
+                style={{ "--work-glow": work.glow } as CSSProperties}
+              >
+                <div className="landing-work-surface relative h-56 overflow-hidden rounded-2xl sm:h-auto sm:min-h-[19rem]" aria-hidden="true">
+                  <span className="absolute top-5 left-5 font-mono text-sm text-white/50">{work.number}</span>
                   <div
-                    className="landing-work-surface absolute inset-0 rounded-3xl"
-                    style={{ "--work-glow": work.glow } as CSSProperties}
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="landing-work-logo absolute top-14 left-4 size-36 lg:top-[4.5rem] lg:left-6 lg:size-52"
-                    style={{ "--work-glow": work.glow } as CSSProperties}
+                    data-anchor={work.logoAnchor}
+                    className={`landing-work-logo absolute left-1/2 size-40 -translate-x-1/2 ${
+                      work.logoAnchor === "bottom" ? "bottom-0" : "top-1/2 -translate-y-1/2"
+                    }`}
                   >
-                    <Image src={work.logo} alt={`${work.name} 로고`} width={240} height={240} className="size-full object-contain"
-                      style={{ transform: `scale(${work.logoScale})` }}
+                    <Image
+                      src={work.logo}
+                      alt=""
+                      width={240}
+                      height={240}
+                      className="size-full object-contain object-bottom"
+                      style={{ transform: `scale(${work.logoScale})`, transformOrigin: work.logoAnchor === "bottom" ? "bottom" : "center" }}
                     />
                   </div>
+                </div>
 
-                  <span className="absolute top-7 left-6 font-mono text-sm text-white/50 lg:left-8">{work.number}</span>
-                  <span className="landing-work-arrow absolute top-5 right-5 flex size-11 items-center justify-center rounded-full bg-white/90 text-[#05070d] transition group-hover:-rotate-45">
-                    <ArrowIcon className="size-5" />
-                  </span>
-
-                  <div className="absolute inset-x-6 bottom-6 lg:inset-x-8 lg:bottom-8">
-                    <p className="font-mono text-xs tracking-[0.25em] text-white/45 uppercase">{work.nameEn}</p>
-                    <h3 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.04em] whitespace-nowrap text-white lg:text-[2.4rem]">
-                      {work.name}
-                    </h3>
-                    <p className="mt-2 text-base text-white/65">{work.category}</p>
-                    <p className="mt-4 text-sm leading-relaxed text-white/55 lg:hidden">{work.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {work.tags.map((tag) => (
-                        <span key={tag} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/65">
-                          {tag}
-                        </span>
-                      ))}
+                <div className="flex flex-col px-3 pt-6 pb-3 sm:px-7 sm:pt-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-mono text-xs tracking-[0.25em] text-white/45 uppercase">{work.nameEn}</p>
+                      <h3 className="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.04em] text-white">{work.name}</h3>
+                      <p className="mt-1 text-base text-white/65">{work.category}</p>
                     </div>
-                  </div>
-
-                  <div className="landing-work-detail absolute top-8 right-8 bottom-8 hidden w-[44%] flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl lg:flex">
-                    <p className="font-mono text-xs tracking-[0.25em] text-[#8fd3ff] uppercase">About</p>
-                    <p className="mt-4 text-base leading-relaxed text-white/85">{work.description}</p>
-                    <ul className="mt-6 space-y-3">
-                      {work.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-3 text-sm text-white/80">
-                          <SparkleIcon className="mt-0.5 size-3.5 shrink-0 text-[#8fd3ff]" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="mt-auto inline-flex items-center gap-2 self-start rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#05070d]">
-                      서비스 보러가기
-                      <ArrowIcon className="size-4 -rotate-45" />
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition duration-300 group-hover:-rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-[#05070d]">
+                      <ArrowIcon className="size-5" />
                     </span>
                   </div>
-                </a>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+
+                  <p className="mt-5 text-sm leading-relaxed text-white/60">{work.description}</p>
+
+                  <ul className="mt-5 space-y-2">
+                    {work.features.slice(0, 3).map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-white/80">
+                        <SparkleIcon className="mt-0.5 size-3 shrink-0 text-[#8fd3ff]" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
+                    {work.tags.map((tag) => (
+                      <span key={tag} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/65">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
       </LandingContainer>
     </section>
   );
