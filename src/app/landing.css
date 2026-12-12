@@ -6,6 +6,69 @@
   color: #fff;
 }
 
+.landing-light {
+  background: #fff;
+  color: #05070d;
+}
+
+.landing-dark {
+  background: var(--landing-ink);
+  color: #fff;
+}
+
+.landing-light [class*="text-white/30"] { color: rgba(5, 7, 13, 0.3); }
+.landing-light [class*="text-white/35"] { color: rgba(5, 7, 13, 0.35); }
+.landing-light [class*="text-white/40"] { color: rgba(5, 7, 13, 0.4); }
+.landing-light [class*="text-white/45"] { color: rgba(5, 7, 13, 0.45); }
+.landing-light [class*="text-white/50"] { color: rgba(5, 7, 13, 0.5); }
+.landing-light [class*="text-white/55"] { color: rgba(5, 7, 13, 0.55); }
+.landing-light [class*="text-white/60"] { color: rgba(5, 7, 13, 0.6); }
+.landing-light [class*="text-white/65"] { color: rgba(5, 7, 13, 0.65); }
+.landing-light [class*="text-white/75"] { color: rgba(5, 7, 13, 0.75); }
+.landing-light [class*="text-white/80"] { color: rgba(5, 7, 13, 0.8); }
+.landing-light [class*="text-white/85"] { color: rgba(5, 7, 13, 0.85); }
+.landing-light [class~="text-white"] { color: #05070d; }
+.landing-light [class*="border-white"] { border-color: rgba(5, 7, 13, 0.12); }
+.landing-light [class*="bg-[#0e111a]"] { background: #fff; }
+
+.landing-light .landing-work-surface {
+  border-color: rgba(5, 7, 13, 0.1);
+  background: #f5f6f8;
+  box-shadow: 0 1.5rem 4rem rgba(28, 36, 55, 0.08);
+}
+
+.landing-light .landing-work-placeholder,
+.landing-light .landing-work-mobile-gallery {
+  background: #f2f4f7;
+}
+
+.landing-light .landing-work-arrow {
+  border-color: rgba(5, 7, 13, 0.18);
+  color: #05070d;
+}
+
+.landing-light .landing-work-card:hover .landing-work-arrow {
+  border-color: #05070d;
+  background: #05070d;
+  color: #fff;
+}
+
+.landing-scroll-header {
+  transform: translateY(-100%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.landing-scroll-header[data-visible="true"] {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-scroll-header {
+    transition-duration: 1ms;
+  }
+}
+
 .landing-serif {
   font-family: var(--font-dm-serif-text), Georgia, "Times New Roman", serif;
   font-weight: 400;

@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { InteractiveOrb } from "@/components/landing/interactive-orb";
 import { LogoIntro } from "@/components/landing/logo-intro";
 import { ProjectShowcase } from "@/components/landing/project-showcase";
+import { ScrollHeader } from "@/components/landing/scroll-header";
 import { Wordmark } from "@/components/landing/wordmark";
 import { Reveal } from "@/components/landing/reveal";
 import "./landing.css";
@@ -140,7 +141,7 @@ function ArrowIcon({ className = "" }: { className?: string }) {
 
 function LandingHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#05070d]/60 backdrop-blur-xl">
+    <ScrollHeader className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#05070d]/60 backdrop-blur-xl">
       <LandingContainer className="flex h-18 items-center justify-between">
         <a href="#top" className="inline-flex items-center gap-2.5 text-base font-semibold tracking-[-0.02em]" aria-label="Core Luma home">
           <Wordmark className="h-5 w-auto text-white md:h-6" />
@@ -164,7 +165,7 @@ function LandingHeader() {
           <ArrowIcon className="size-4" />
         </a>
       </LandingContainer>
-    </header>
+    </ScrollHeader>
   );
 }
 
@@ -251,7 +252,7 @@ function StudioSection() {
 
 function PrinciplesSection() {
   return (
-    <section className="bg-[#f4f6fb] py-32 text-[#05070d] sm:py-44">
+    <section className="bg-white py-32 text-[#05070d] sm:py-44">
       <LandingContainer>
         <Reveal className="flex items-end justify-between gap-6 border-b border-[#05070d]/15 pb-8">
           <h2 className="text-[clamp(2rem,4vw,3.4rem)] font-semibold tracking-[-0.04em]">Core Luma가 일하는 방식</h2>
@@ -394,7 +395,7 @@ function ContactSection() {
         <Reveal delay={300} className="mt-12">
           <a
             href="#contact"
-            className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-base font-semibold md:px-9 md:py-5 text-[#05070d] transition hover:bg-[#bfe4ff]"
+            className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-base font-semibold text-[#05070d] transition hover:bg-[#bfe4ff] md:px-9 md:py-5"
           >
             프로젝트 문의하기
             <ArrowIcon className="size-5 transition group-hover:translate-x-1" />
@@ -424,12 +425,16 @@ export default function LandingPage() {
       <LogoIntro />
       <LandingHeader />
       <HeroSection />
-      <StudioSection />
-      <PrinciplesSection />
-      <WorkSection />
-      <TeamSection />
-      <ContactSection />
-      <LandingFooter />
+      <div className="landing-light">
+        <StudioSection />
+        <PrinciplesSection />
+      </div>
+      <div className="landing-dark">
+        <WorkSection />
+        <TeamSection />
+        <ContactSection />
+        <LandingFooter />
+      </div>
     </main>
   );
 }
