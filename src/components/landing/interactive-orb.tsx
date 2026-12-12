@@ -218,11 +218,21 @@ export function InteractiveOrb() {
   useEffect(() => {
     const host = canvasHostRef.current;
     if (!host) return;
+    const followElement = followRef.current;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hero = document.getElementById("top");
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      followElement?.setAttribute("data-webgl", "unavailable");
+      return;
+    }
+
+    followElement?.setAttribute("data-webgl", "ready");
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);
     host.appendChild(renderer.domElement);
@@ -393,6 +403,7 @@ export function InteractiveOrb() {
       sparkleTexture.dispose();
       renderer.dispose();
       renderer.domElement.remove();
+      followElement?.removeAttribute("data-webgl");
     };
   }, []);
 
@@ -403,6 +414,7 @@ export function InteractiveOrb() {
     >
       <div ref={followRef} className="landing-orb-follow size-full">
         <div className="landing-orb-glow absolute inset-[32%] rounded-full" />
+        <div className="landing-orb-fallback absolute inset-[31%] rounded-full" />
         <div ref={canvasHostRef} className="relative size-full" />
       </div>
     </div>

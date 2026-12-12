@@ -40,6 +40,21 @@
   animation: landing-orb-breathe 7s ease-in-out infinite;
 }
 
+.landing-orb-fallback {
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.96) 0 3%, rgba(191, 238, 255, 0.74) 8%, transparent 18%),
+    radial-gradient(circle at 28% 20%, #bdf8f1, transparent 34%),
+    linear-gradient(145deg, #8bdcf4 4%, #5595ed 48%, #6357df 100%);
+  box-shadow:
+    inset -1.5rem -2rem 3rem rgba(54, 54, 202, 0.2),
+    0 0 3rem rgba(79, 155, 255, 0.22);
+  transition: opacity 300ms ease;
+}
+
+.landing-orb-follow[data-webgl="ready"] .landing-orb-fallback {
+  opacity: 0;
+}
+
 .landing-hero-line {
   display: block;
   overflow: hidden;
@@ -52,6 +67,26 @@
 
 .landing-fade-in {
   animation: landing-fade 900ms ease-out both;
+}
+
+.hero-spark-cluster {
+  display: inline-flex;
+  height: 1.4rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-spark-cluster i {
+  display: block;
+  width: 0.72rem;
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: polygon(50% 0, 57% 42%, 100% 50%, 57% 58%, 50% 100%, 43% 58%, 0 50%, 43% 42%);
+  filter: drop-shadow(0 0 0.45rem rgba(143, 211, 255, 0.8));
+}
+
+.hero-spark-cluster i:nth-child(2) {
+  rotate: 45deg;
 }
 
 .landing-reveal {

@@ -9,7 +9,7 @@ import "./landing.css";
 
 export const metadata: Metadata = {
   description:
-    "Core Luma는 기획부터 디자인, 개발, 출시까지 한 팀에서 이어가는 2인 프로덕트 스튜디오입니다.",
+    "Core Luma는 기획부터 디자인, 개발, 출시까지 한 흐름으로 이어가는 프로덕트 스튜디오입니다.",
   alternates: {
     canonical: "/",
   },
@@ -20,7 +20,6 @@ export const metadata: Metadata = {
 
 const navigation = [
   { label: "Studio", href: "#studio" },
-  { label: "Service", href: "#service" },
   { label: "Work", href: "#work" },
   { label: "Contact", href: "#contact" },
 ];
@@ -38,7 +37,7 @@ const principles = [
     keyword: "Craft",
     title: ["디자인과 개발이", "한 호흡으로"],
     description:
-      "기획 · UX · 디자인 · 프론트엔드 · 백엔드가 두 사람 안에서 이어집니다. 전달 과정에서 의도가 흐려지지 않습니다.",
+      "기획 · UX · 디자인 · 프론트엔드 · 백엔드가 한 팀 안에서 이어집니다. 전달 과정에서 의도가 흐려지지 않습니다.",
   },
   {
     number: "03",
@@ -46,39 +45,6 @@ const principles = [
     title: ["만드는 것에서", "끝나지 않도록"],
     description:
       "출시 이후의 운영과 성장까지 고려해 설계합니다. 실제 사용자를 만나는 순간부터가 진짜 시작이라고 생각합니다.",
-  },
-];
-
-const services = [
-  {
-    number: "01",
-    keyword: "Product design",
-    title: "프로덕트 기획 · 디자인",
-    description: "문제 정의부터 사용자 흐름, UI 시스템까지 제품의 뼈대를 함께 설계합니다.",
-  },
-  {
-    number: "02",
-    keyword: "Web",
-    title: "웹 서비스 · 홈페이지",
-    description: "브랜드의 인상과 검색 성과를 함께 잇는 빠르고 단단한 웹을 만듭니다.",
-  },
-  {
-    number: "03",
-    keyword: "Application",
-    title: "앱 개발",
-    description: "iOS · Android 앱을 설계하고 출시 후 업데이트까지 함께 운영합니다.",
-  },
-  {
-    number: "04",
-    keyword: "AI product",
-    title: "AI 프로덕트",
-    description: "대화, 추천, 자동화 등 AI가 실제 가치를 만드는 지점을 찾아 제품으로 구현합니다.",
-  },
-  {
-    number: "05",
-    keyword: "Backend",
-    title: "서버 · 인프라",
-    description: "Spring, AWS 기반의 안정적인 백엔드와 운영 가능한 인프라를 구축합니다.",
   },
 ];
 
@@ -92,7 +58,8 @@ const works = [
     tags: ["웹", "테스트"],
     href: "https://bunglog.coreluma.kr/",
     logo: "/images/logo/bunglogLogo.png",
-    previews: ["/images/projects/bunglog-main.jpg", "/images/projects/bunglog-book.jpg"],
+    preview: "/images/projects/bunglog-thumb.png",
+    previewPosition: "center",
     glow: "246, 165, 90",
   },
   {
@@ -104,6 +71,8 @@ const works = [
     tags: ["웹", "추천"],
     href: "https://bobf.coreluma.kr/",
     logo: "/images/logo/bobf-logo-white-text.png",
+    preview: "/images/projects/bobf-preview.png",
+    previewPosition: "center",
     glow: "107, 226, 154",
   },
   {
@@ -134,7 +103,7 @@ const works = [
   },
 ];
 
-// Anonymous member profiles. Years and skills are placeholders until confirmed; duties follow from the roles and the services above.
+// Anonymous member profiles. Years and skills are placeholders until confirmed.
 const members = [
   {
     role: "Frontend",
@@ -207,7 +176,11 @@ function HeroSection() {
 
       <LandingContainer className="relative z-10 pt-20 pb-14 md:py-20">
         <div className="landing-fade-in hidden items-center justify-between font-mono text-xs md:flex text-white/50">
-          <span>Core Luma</span>
+          <span className="hero-spark-cluster" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
           <span>Product Studio</span>
         </div>
 
@@ -266,7 +239,7 @@ function StudioSection() {
           </Reveal>
           <Reveal delay={300}>
             <p className="text-lg leading-[1.9] text-white/65">
-              Core Luma는 두 명의 메이커가 기획, 디자인, 개발, 출시를 한 흐름으로 이어가는 프로덕트 스튜디오입니다.
+              Core Luma는 기획, 디자인, 개발, 출시를 하나의 흐름으로 이어가는 프로덕트 스튜디오입니다.
               흩어진 아이디어를 하나의 중심으로 모으고, 사용자가 실제로 쓰는 제품으로 완성합니다.
             </p>
           </Reveal>
@@ -310,41 +283,6 @@ function PrinciplesSection() {
   );
 }
 
-function ServiceSection() {
-  return (
-    <section id="service" className="py-32 sm:py-44">
-      <LandingContainer>
-        <Reveal className="font-mono text-xs text-white/40">Our Service</Reveal>
-        <Reveal delay={100} className="mt-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="text-[clamp(2.6rem,5.4vw,5rem)] leading-[1.12] font-semibold tracking-[-0.045em]">
-            제품의 중심부터
-            <br />
-            함께 설계합니다
-          </h2>
-          <p className="max-w-sm text-lg leading-relaxed text-white/55">아이디어 단계부터 출시 이후까지, 필요한 만큼 함께합니다.</p>
-        </Reveal>
-
-        <div className="mt-14 border-t border-white/10 md:mt-20">
-          {services.map((service, index) => (
-            <Reveal key={service.number} delay={index * 60}>
-              <div className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 gap-y-3 border-b border-white/10 px-1 py-8 sm:px-6 md:grid-cols-[4rem_16rem_1fr] md:gap-8">
-                <span className="font-mono text-sm opacity-50">{service.number}</span>
-                <span className="font-mono text-sm text-[#8fd3ff]">
-                  {service.keyword}
-                </span>
-                <div className="col-start-2 md:col-start-auto">
-                  <h3 className="text-2xl font-semibold tracking-[-0.03em]">{service.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-white/55">{service.description}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </LandingContainer>
-    </section>
-  );
-}
-
 function WorkSection() {
   return (
     <section id="work" className="border-t border-white/10 py-32 sm:py-44">
@@ -355,12 +293,12 @@ function WorkSection() {
             <h2 className="landing-serif mt-6 text-[clamp(3rem,7vw,6.5rem)] leading-none tracking-[-0.02em]">Luma Products</h2>
           </div>
           <div className="flex items-end justify-between gap-8 border-t border-white/10 pt-5 md:w-[24rem]">
-            <p className="max-w-xs text-base leading-relaxed text-white/55">우리가 직접 기획하고, 만들고, 운영하는 서비스입니다.</p>
+            <p className="max-w-xs text-base leading-relaxed text-white/55">Coreluma가 직접 기획하고, 만들고, 운영하는 서비스</p>
             <span className="shrink-0 font-mono text-xs text-white/35">04 Projects</span>
           </div>
         </Reveal>
 
-        <ProjectShowcase projects={works} />
+        <ProjectShowcase projects={[...works].reverse()} />
       </LandingContainer>
     </section>
   );
@@ -373,9 +311,9 @@ function TeamSection() {
         <Reveal className="font-mono text-xs text-white/40">Our Team</Reveal>
         <Reveal delay={100} className="mt-8 flex flex-col justify-between gap-6 md:mt-10 md:flex-row md:items-end">
           <h2 className="text-[clamp(2.3rem,5vw,4.6rem)] leading-[1.15] font-semibold tracking-[-0.045em]">
-            두 사람이
+            기획부터 운영까지
             <br />
-            <span className="text-white/35">처음부터 끝까지 만듭니다</span>
+            <span className="text-white/35">한 흐름으로 만듭니다</span>
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-white/55 md:text-lg">
             기획과 디자인, 개발과 운영을 나누지 않고 한 테이블에서 이어갑니다.
@@ -414,7 +352,7 @@ function TeamSection() {
 
         <Reveal delay={200} className="mt-5">
           <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] px-7 py-6 md:flex-row md:items-center md:justify-between md:px-8">
-            <p className="text-sm text-white/45">두 사람이 함께 만든 제품</p>
+            <p className="text-sm text-white/45">직접 만들고 운영하는 제품</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {works.map((work) => (
                 <li key={work.number}>
@@ -488,7 +426,6 @@ export default function LandingPage() {
       <HeroSection />
       <StudioSection />
       <PrinciplesSection />
-      <ServiceSection />
       <WorkSection />
       <TeamSection />
       <ContactSection />
